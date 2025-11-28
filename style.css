@@ -5,7 +5,8 @@
     margin-left: auto;
     margin-right: auto;
     margin-top:50px;
-     border-radius: 8px;
+     border-radius: 8px;  
+     box-shadow: 10px 5px 10px 5px rgb(193, 178, 147);
 
 }
 .cal{
@@ -16,12 +17,16 @@
     text-align: center;
     flex-direction: column;
 }
-.buttons{
-   display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 20px;
+.buttons {
+    width: 80%;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}.btn{
     
+    grid-template-rows: 40px 40px 40px 40px;
+   grid-template-columns: 50px 50px 50px 50px;
 }
 .buttons button {
     padding: 10px 20px;
@@ -32,6 +37,15 @@
     border-radius: 8px;
     cursor: pointer;
     transition: 0.2s;
+}
+#display {
+    width: 80%;
+    margin: 20px auto;
+    display: block;
+    padding: 20px;
+    font-size: 25px;
+    text-align: right;
+    border-radius: 8px;
 }
 
 .buttons button:hover {

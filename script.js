@@ -1,37 +1,38 @@
-// grab the inputs
-const num1 = document.getElementById("number");
-const num2 = document.getElementById("number2");
-const result = document.getElementById("result");
+const display = document.getElementById("display");
 
-// simple helper to convert to number
-function getValues() {
-    return {
-        a: Number(num1.value),
-        b: Number(num2.value)
-    };
-}
-
-// event listeners for buttons
-document.getElementById("add").addEventListener("click", function() {
-    const { a, b } = getValues();
-    result.textContent = "Result: " + (a + b);
+// Handle number buttons
+document.querySelectorAll(".btn").forEach(button => {
+    button.addEventListener("click", () => {
+        display.value += button.textContent;
+    });
 });
 
-document.getElementById("sub").addEventListener("click", function() {
-    const { a, b } = getValues();
-    result.textContent = "Result: " + (a - b);
+// Handle operator buttons
+document.querySelectorAll(".op").forEach(button => {
+    button.addEventListener("click", () => {
+        const value = display.value;
+        if (value === "") return; // don't allow operator at start
+        const lastChar = value[value.length - 1];
+
+        // Avoid double operators like “5++”
+        if ("+-*/".includes(lastChar)) {
+            display.value = value.slice(0, -1) + button.textContent;
+        } else {
+            display.value += button.textContent;
+        }
+    });
 });
 
-document.getElementById("mul").addEventListener("click", function() {
-    const { a, b } = getValues();
-    result.textContent = "Result: " + (a * b);
-});
-
-document.getElementById("div").addEventListener("click", function() {
-    const { a, b } = getValues();
-    if (b === 0) {
-        result.textContent = "Cannot divide by zero.";
-    } else {
-        result.textContent = "Result: " + (a / b);
+// Handle equal button
+document.getElementById("equal").addEventListener("click", () => {
+    try {
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
     }
+});
+
+// Handle clear button
+document.getElementById("clear").addEventListener("click", () => {
+    display.value = "";
 });
