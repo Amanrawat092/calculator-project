@@ -1,5 +1,5 @@
 .box{
-    background-color: rgb(188, 188, 238);
+    background-color: rgb(146, 146, 185);
     width: 60%;
     height: 500px;
     margin-left: auto;
@@ -8,6 +8,9 @@
      border-radius: 8px;  
      box-shadow: 10px 5px 10px 5px rgb(193, 178, 147);
 
+}
+.body{
+    background-color: rgb(221, 226, 229);
 }
 .cal{
     padding: 20px;
